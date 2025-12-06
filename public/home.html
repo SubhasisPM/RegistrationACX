@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Welcome to your dashboard - Home page">
+    <title>Home | Welcome</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <!-- Animated Background -->
+    <div class="background">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+    </div>
+
+    <div class="home-container">
+        <!-- Header -->
+        <header class="home-header">
+            <div class="home-logo">🌸 FlowerHome</div>
+            <div class="user-info">
+                <span class="user-name">Welcome, <strong id="displayUsername">User</strong></span>
+                <button id="logoutBtn" class="btn-logout">Logout</button>
+            </div>
+        </header>
+
+        <!-- Welcome Section -->
+        <section class="welcome-section">
+            <h1 class="welcome-title">Welcome to FlowerHome!</h1>
+            <p class="welcome-subtitle">You have successfully logged in. Enjoy the beauty below.</p>
+        </section>
+
+        <!-- Flower Card -->
+        <div class="flower-card">
+            <img src="images/flower.webp" alt="Beautiful Flower" class="flower-image" id="flowerImage">
+            <p class="flower-caption">A <span>beautiful flower</span> to brighten your day!</p>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+    <script>
+        // Check authentication on page load
+        document.addEventListener('DOMContentLoaded', async () => {
+            const authStatus = await checkAuth();
+
+            if (!authStatus.authenticated) {
+                window.location.href = '/';
+                return;
+            }
+
+            // Display username
+            document.getElementById('displayUsername').textContent = authStatus.username;
+        });
+
+        // Handle logout
+        document.getElementById('logoutBtn').addEventListener('click', async () => {
+            const btn = document.getElementById('logoutBtn');
+            btn.textContent = 'Logging out...';
+            btn.disabled = true;
+
+            try {
+                const response = await fetch('/api/logout');
+                const data = await response.json();
+
+                if (data.success) {
+                    window.location.href = '/';
+                }
+            } catch (error) {
+                console.error('Logout error:', error);
+                window.location.href = '/';
+            }
+        });
+    </script>
+</body>
+
+</html>
